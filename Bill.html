@@ -1,0 +1,45 @@
+<html>
+<body>
+
+<h2>Bill Calculation</h2>
+
+Enter Product Name:
+<input type="text" id="name"><br><br>
+
+Enter Price:
+<input type="text" id="pri"><br><br>
+
+Enter Quantity:
+<input type="text" id="quant"><br><br>
+
+<input type="button" value="Calculate" onclick="calc()">
+
+<p id="ans"></p>
+
+<script>
+function calc()
+{
+    var name = document.getElementById("name").value;
+    var pri = parseInt(document.getElementById("pri").value);
+    var quant = parseInt(document.getElementById("quant").value);
+
+    var a = pri * quant;
+    var d = 0;
+
+    if(a > 3000)
+        d = a * 0.20;
+    else if(a > 2000)
+        d = a * 0.10;
+
+    var total = a - d;
+
+    document.getElementById("ans").innerHTML =
+    "Product Name: " + name + "<br>" +
+    "Amount: " + a + "<br>" +
+    "Discount: " + d + "<br>" +
+    "Total Bill: " + total;
+}
+</script>
+
+</body>
+</html>
